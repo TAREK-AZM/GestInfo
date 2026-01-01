@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Modifier un Cours</title>
+    <style>
+        .back-button {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(-4px);
+            color: var(--white);
+        }
+
+        .form-page-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 2.5rem;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .form-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(135deg, #FA709A 0%, #FEE140 100%) 1;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(250, 112, 154, 0.3);
+        }
+
+        .section-icon i {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .form-field {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .required-star {
+            color: #EF4444;
+            font-size: 1.25rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1.125rem 1.5rem;
+            border: 2px solid var(--gray-lighter);
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #FA709A;
+            box-shadow: 0 0 0 4px rgba(250, 112, 154, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .help-text {
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: rgba(250, 112, 154, 0.05);
+            border-radius: 12px;
+            border-left: 3px solid #FA709A;
+        }
+
+        .help-text i {
+            color: #FA709A;
+        }
+
+        .checkbox-section {
+            background: linear-gradient(135deg, rgba(250, 112, 154, 0.05), rgba(254, 225, 64, 0.05));
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(250, 112, 154, 0.2);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.25rem;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .checkbox-item {
+            background: var(--white);
+            padding: 1.25rem 1.5rem;
+            border-radius: 16px;
+            border: 2px solid var(--gray-lighter);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            border-color: #FA709A;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(250, 112, 154, 0.2);
+        }
+
+        .checkbox-item input:checked~label {
+            font-weight: 700;
+        }
+
+        .checkbox-item input:checked {
+            background: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);
+            border-color: #FA709A;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-check-input {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--gray);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: flex-end;
+            margin-top: 3rem;
+            padding-top: 2.5rem;
+            border-top: 3px solid transparent;
+            border-image: linear-gradient(90deg, var(--gray-lighter), transparent) 1;
+        }
+
+        .btn-large {
+            padding: 1.125rem 3rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            border-radius: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-page-title {
+                font-size: 2rem;
+            }
+
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-large {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <a th:href="@{/cours}" class="back-button">
+            <i class="bi bi-arrow-left"></i>
+            <span>Retour à la liste</span>
+        </a>
+
+        <h1 class="form-page-title">
+            <i class="bi bi-pencil-fill"></i>
+            Modifier un Cours
+        </h1>
+
+        <div class="form-container">
+            <div class="form-card">
+                <form th:action="@{/cours/edit}" method="post">
+                    <input type="hidden" name="id" th:value="${cours.id}">
+
+                    <div class="form-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="bi bi-book-fill"></i>
+                            </div>
+                            <h3 class="section-title">Informations du Cours</h3>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="code" class="form-label">
+                                Code du Cours
+                                <span class="required-star">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="code" name="code"
+                                placeholder="Ex: MATH101, PHYS201..." th:value="${cours.code}" required>
+                            <div class="help-text">
+                                <i class="bi bi-info-circle-fill"></i>
+                                Code unique pour identifier le cours
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="intitule" class="form-label">
+                                Intitulé du Cours
+                                <span class="required-star">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="intitule" name="intitule"
+                                placeholder="Ex: Mathématiques Avancées, Physique Quantique..."
+                                th:value="${cours.intitule}" required>
+                            <div class="help-text">
+                                <i class="bi bi-info-circle-fill"></i>
+                                Nom complet et descriptif du cours
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="bi bi-diagram-3-fill"></i>
+                            </div>
+                            <h3 class="section-title">Filières Concernées</h3>
+                        </div>
+
+                        <div class="checkbox-section">
+                            <div class="checkbox-grid">
+                                <div th:each="filiere : ${filieres}" class="checkbox-item">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="filiereIds"
+                                            th:value="${filiere.id}" th:id="'filiere' + ${filiere.id}"
+                                            th:checked="${#lists.contains(cours.filieres, filiere)}">
+                                        <label class="form-check-label" th:for="'filiere' + ${filiere.id}">
+                                            <span class="badge badge-success" th:text="${filiere.code}">CODE</span>
+                                            <span th:text="${filiere.nom}">Nom Filière</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="help-text" style="margin-top: 1.5rem;">
+                                <i class="bi bi-info-circle-fill"></i>
+                                Sélectionnez les filières qui proposent ce cours
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a th:href="@{/cours}" class="btn btn-secondary btn-large">
+                            <i class="bi bi-x-circle-fill"></i>
+                            <span>Annuler</span>
+                        </a>
+                        <button type="submit" class="btn btn-warning btn-large">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Mettre à jour</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

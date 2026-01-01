@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Liste des Élèves</title>
+    <style>
+        /* Enhanced Page Header */
+        .enhanced-header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .header-info h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Enhanced Table Card */
+        .table-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Table Enhancements */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--gradient-primary);
+            position: relative;
+        }
+
+        thead::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #F093FB 0%, #F5576C 50%, #4FACFE 100%);
+        }
+
+        thead th {
+            padding: 1.5rem 1.25rem;
+            text-align: left;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--white);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--gray-lighter);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        tbody tr::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gradient-primary);
+            transform: scaleY(0);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        tbody tr:hover::before {
+            transform: scaleY(1);
+        }
+
+        tbody tr:hover {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.08) 0%, rgba(236, 72, 153, 0.08) 100%);
+            transform: translateX(8px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        tbody td {
+            padding: 1.5rem 1.25rem;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        /* Enhanced Badges */
+        .badge {
+            padding: 0.625rem 1.25rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Enhanced Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .btn-action {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            color: var(--white);
+        }
+
+        .btn-action.btn-info {
+            background: var(--gradient-accent);
+        }
+
+        .btn-action.btn-warning {
+            background: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);
+        }
+
+        .btn-action.btn-danger {
+            background: linear-gradient(135deg, #FF6B6B 0%, #EE5A6F 100%);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-action i {
+            font-size: 1.125rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Empty State Enhancement */
+        .empty-state {
+            padding: 6rem 3rem;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .empty-icon i {
+            font-size: 4rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .empty-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-info h1 {
+                font-size: 2rem;
+            }
+
+            tbody tr:hover {
+                transform: translateX(4px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- Enhanced Page Header -->
+        <div class="enhanced-header">
+            <div class="header-content">
+                <div class="header-info">
+                    <h1>
+                        <i class="bi bi-people-fill"></i>
+                        Liste des Élèves
+                    </h1>
+                    <p>Gestion des profils et inscriptions</p>
+                </div>
+                <a th:href="@{/eleves/add}" class="btn btn-primary" style="font-size: 1.125rem; padding: 1rem 2.5rem;">
+                    <i class="bi bi-person-plus-fill"></i>
+                    <span>Ajouter un Élève</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Enhanced Table Card -->
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 100px;">ID</th>
+                        <th>Prénom</th>
+                        <th>Nom</th>
+                        <th>Filière</th>
+                        <th>Dossier</th>
+                        <th style="width: 200px;" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="eleve : ${eleves}">
+                        <td>
+                            <span class="badge badge-secondary">#<span th:text="${eleve.id}">1</span></span>
+                        </td>
+                        <td style="font-weight: 600;" th:text="${eleve.prenom}">Prénom</td>
+                        <td style="font-weight: 600;" th:text="${eleve.nom}">Nom</td>
+                        <td>
+                            <span th:if="${eleve.filiere != null}" class="badge badge-primary"
+                                th:text="${eleve.filiere.nom}">Filière</span>
+                            <span th:unless="${eleve.filiere != null}" class="badge badge-secondary">Non affecté</span>
+                        </td>
+                        <td>
+                            <span th:if="${eleve.dossierAdministratif != null}" class="badge badge-success">
+                                <i class="bi bi-check-circle-fill"></i> Complété
+                            </span>
+                            <span th:unless="${eleve.dossierAdministratif != null}" class="badge badge-warning">
+                                <i class="bi bi-exclamation-circle-fill"></i> En attente
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a th:href="@{/eleves/details/{id}(id=${eleve.id})}" class="btn-action btn-info"
+                                    title="Voir les détails">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+                                <a th:href="@{/eleves/edit/{id}(id=${eleve.id})}" class="btn-action btn-warning"
+                                    title="Modifier">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                                <a th:href="@{/eleves/delete/{id}(id=${eleve.id})}" class="btn-action btn-danger"
+                                    title="Supprimer"
+                                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet élève ?')">
+                                    <i class="bi bi-trash-fill"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(eleves)}">
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="bi bi-inbox"></i>
+                                </div>
+                                <p class="empty-text">Aucun élève trouvé dans la base de données</p>
+                                <a th:href="@{/eleves/add}" class="btn btn-primary"
+                                    style="font-size: 1.125rem; padding: 1rem 2.5rem;">
+                                    <i class="bi bi-person-plus-fill"></i>
+                                    <span>Ajouter le premier élève</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

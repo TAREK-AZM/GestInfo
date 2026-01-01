@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Accueil</title>
+    <style>
+        /* Hero Section */
+        .hero {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 32px;
+            padding: 5rem 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            padding: 1.25rem 3rem;
+            font-size: 1.125rem;
+            border-radius: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25);
+        }
+
+        .stat-card.primary {
+            --gradient: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+        }
+
+        .stat-card.success {
+            --gradient: linear-gradient(135deg, #43E97B 0%, #38F9D7 100%);
+        }
+
+        .stat-card.warning {
+            --gradient: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);
+        }
+
+        .stat-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            background: var(--gradient);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .stat-icon i {
+            font-size: 3.5rem;
+            color: var(--white);
+        }
+
+        .stat-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .stat-description {
+            color: var(--gray);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 3rem 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.125rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <i class="bi bi-mortarboard-fill"></i><br>
+                    Système de Gestion Scolaire
+                </h1>
+                <p class="hero-subtitle">
+                    Gérez vos élèves, filières et cours avec élégance et efficacité
+                </p>
+                <div class="hero-actions">
+                    <a th:href="@{/eleves/add}" class="btn btn-primary hero-btn">
+                        <i class="bi bi-person-plus-fill"></i>
+                        <span>Ajouter Élève</span>
+                    </a>
+                    <a th:href="@{/filieres/add}" class="btn btn-success hero-btn">
+                        <i class="bi bi-folder-plus"></i>
+                        <span>Nouvelle Filière</span>
+                    </a>
+                    <a th:href="@{/cours/add}" class="btn btn-warning hero-btn">
+                        <i class="bi bi-journal-plus"></i>
+                        <span>Nouveau Cours</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card primary">
+                <div class="stat-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <h2 class="stat-title">Gestion des Élèves</h2>
+                <p class="stat-description">
+                    Gérez les profils des élèves, leurs inscriptions et dossiers administratifs de manière efficace et
+                    intuitive.
+                </p>
+                <a th:href="@{/eleves}" class="btn btn-primary">
+                    <span>Voir la liste</span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="stat-card success">
+                <div class="stat-icon">
+                    <i class="bi bi-diagram-3-fill"></i>
+                </div>
+                <h2 class="stat-title">Gestion des Filières</h2>
+                <p class="stat-description">
+                    Organisez les départements académiques et programmes d'études avec simplicité et clarté.
+                </p>
+                <a th:href="@{/filieres}" class="btn btn-success">
+                    <span>Voir la liste</span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="stat-card warning">
+                <div class="stat-icon">
+                    <i class="bi bi-book-fill"></i>
+                </div>
+                <h2 class="stat-title">Catalogue des Cours</h2>
+                <p class="stat-description">
+                    Gérez le catalogue de cours et leurs affectations aux filières en toute facilité.
+                </p>
+                <a th:href="@{/cours}" class="btn btn-warning">
+                    <span>Voir la liste</span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

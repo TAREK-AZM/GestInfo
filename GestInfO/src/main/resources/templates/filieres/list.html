@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <title>Liste des Filières</title>
+    <style>
+        /* Enhanced Page Header */
+        .enhanced-header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .header-info h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Enhanced Table Card */
+        .table-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        thead {
+            background: var(--gradient-success);
+            position: relative;
+        }
+
+        thead::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #43E97B 0%, #38F9D7 50%, #4FACFE 100%);
+        }
+
+        thead th {
+            padding: 1.5rem 1.25rem;
+            text-align: left;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--white);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--gray-lighter);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        tbody tr::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gradient-success);
+            transform: scaleY(0);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        tbody tr:hover::before {
+            transform: scaleY(1);
+        }
+
+        tbody tr:hover {
+            background: linear-gradient(90deg, rgba(67, 233, 123, 0.08) 0%, rgba(56, 249, 215, 0.08) 100%);
+            transform: translateX(8px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        tbody td {
+            padding: 1.5rem 1.25rem;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .badge {
+            padding: 0.625rem 1.25rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .btn-action {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            color: var(--white);
+        }
+
+        .btn-action.btn-warning {
+            background: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);
+        }
+
+        .btn-action.btn-danger {
+            background: linear-gradient(135deg, #FF6B6B 0%, #EE5A6F 100%);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-action i {
+            font-size: 1.125rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-state {
+            padding: 6rem 3rem;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, rgba(67, 233, 123, 0.1), rgba(56, 249, 215, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .empty-icon i {
+            font-size: 4rem;
+            background: var(--gradient-success);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .empty-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-info h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- Enhanced Page Header -->
+        <div class="enhanced-header">
+            <div class="header-content">
+                <div class="header-info">
+                    <h1>
+                        <i class="bi bi-diagram-3-fill"></i>
+                        Liste des Filières
+                    </h1>
+                    <p>Gestion des départements et programmes académiques</p>
+                </div>
+                <a th:href="@{/filieres/add}" class="btn btn-success"
+                    style="font-size: 1.125rem; padding: 1rem 2.5rem;">
+                    <i class="bi bi-folder-plus"></i>
+                    <span>Nouvelle Filière</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Enhanced Table Card -->
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 180px;">Code</th>
+                        <th>Nom de la Filière</th>
+                        <th style="width: 150px;" class="text-center">Nb Élèves</th>
+                        <th style="width: 150px;" class="text-center">Nb Cours</th>
+                        <th style="width: 180px;" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="filiere : ${filieres}">
+                        <td>
+                            <span class="badge badge-success" th:text="${filiere.code}">CODE</span>
+                        </td>
+                        <td style="font-weight: 600;" th:text="${filiere.nom}">Nom de la Filière</td>
+                        <td class="text-center">
+                            <span class="badge badge-primary" th:text="${#lists.size(filiere.eleves)}">0</span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge badge-info" th:text="${#lists.size(filiere.cours)}">0</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a th:href="@{/filieres/edit/{id}(id=${filiere.id})}" class="btn-action btn-warning"
+                                    title="Modifier">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                                <a th:href="@{/filieres/delete/{id}(id=${filiere.id})}" class="btn-action btn-danger"
+                                    title="Supprimer"
+                                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette filière ?')">
+                                    <i class="bi bi-trash-fill"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(filieres)}">
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="bi bi-inbox"></i>
+                                </div>
+                                <p class="empty-text">Aucune filière trouvée dans la base de données</p>
+                                <a th:href="@{/filieres/add}" class="btn btn-success"
+                                    style="font-size: 1.125rem; padding: 1rem 2.5rem;">
+                                    <i class="bi bi-folder-plus"></i>
+                                    <span>Ajouter la première filière</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>
