@@ -1,0 +1,249 @@
+\documentclass[12pt,a4paper]{report}
+
+% =====================
+% Packages essentiels
+% =====================
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\geometry{left=2.5cm,right=2.5cm,top=3cm,bottom=3cm}
+
+% =====================
+% Couleurs
+% =====================
+\definecolor{mainblue}{RGB}{30,90,160}
+\definecolor{darkgray}{RGB}{70,70,70}
+
+% =====================
+% Style titres
+% =====================
+\titleformat{\chapter}
+{\Huge\bfseries\color{mainblue}}
+{\thechapter.}{15pt}{}
+
+\titleformat{\section}
+{\Large\bfseries\color{darkgray}}
+{\thesection}{10pt}{}
+
+\titleformat{\subsection}
+{\large\bfseries\color{mainblue}}
+{\thesubsection}{10pt}{}
+
+% =====================
+% Header / Footer
+% =====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{mainblue}{GestInfO}}
+\fancyhead[R]{\textcolor{darkgray}{Rapport de Projet}}
+\fancyfoot[C]{\thepage}
+
+\begin{document}
+
+% =====================
+% Page de garde
+% =====================
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\Huge\bfseries\color{mainblue} Rapport de Projet}\\[1cm]
+
+{\Large\color{darkgray} Système de Gestion Scolaire}\\[0.3cm]
+{\Large\bfseries\color{mainblue} GestInfO}\\[2cm]
+
+\textbf{Présenté par :}\\
+AL AZAMI TAREK\\[1cm]
+
+\textbf{Encadré par :}\\
+MOHAMED EL HADDAD\\[2cm]
+
+Année universitaire : 2025--2026
+
+\vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================
+\chapter{Introduction}
+% =====================
+La gestion des établissements scolaires représente un défi important, notamment en raison du volume élevé d’informations à traiter concernant les élèves, les filières et les cours. Dans plusieurs établissements, ces tâches sont encore réalisées manuellement, ce qui peut entraîner des erreurs, des incohérences et une perte de temps considérable.
+
+Le projet \textbf{GestInfO} vise à répondre à ces problématiques en proposant une application web de gestion scolaire permettant de centraliser les données et d’automatiser les principaux processus administratifs. Cette application facilite la gestion quotidienne et améliore la fiabilité des informations.
+
+% =====================
+\chapter{Architecture de l’Application}
+% =====================
+L’application GestInfO est basée sur l’architecture \textbf{MVC (Model–View–Controller)}, qui assure une séparation claire des responsabilités.
+
+\section{Architecture MVC}
+\begin{itemize}
+    \item \textbf{Model} : représente les entités et la logique métier.
+    \item \textbf{View} : assure l’affichage via des pages Thymeleaf.
+    \item \textbf{Controller} : gère les requêtes HTTP.
+\end{itemize}
+
+\section{Architecture en Couches}
+\begin{itemize}
+    \item Couche Controller
+    \item Couche Service
+    \item Couche Repository
+    \item Base de données
+\end{itemize}
+
+% =====================
+\chapter{Modèle de Données}
+% =====================
+Le modèle de données repose sur plusieurs entités principales.
+
+\section{Entités}
+\subsection{Élève}
+\begin{itemize}
+    \item Identifiant
+    \item Nom et prénom
+    \item Filière
+    \item Cours
+    \item Dossier administratif
+\end{itemize}
+
+\subsection{Filière}
+\begin{itemize}
+    \item Code
+    \item Nom
+    \item Liste des élèves
+    \item Liste des cours
+\end{itemize}
+
+\subsection{Cours}
+\begin{itemize}
+    \item Code
+    \item Intitulé
+    \item Filières concernées
+\end{itemize}
+
+\subsection{Dossier Administratif}
+\begin{itemize}
+    \item Numéro d’inscription
+    \item Date de création
+\end{itemize}
+
+% =====================
+\chapter{Fonctionnalités}
+% =====================
+\section{Gestion des Élèves}
+\begin{itemize}
+    \item Ajout, modification et suppression
+    \item Inscription automatique aux cours
+    \item Génération automatique du dossier
+\end{itemize}
+
+\section{Gestion des Filières}
+\begin{itemize}
+    \item Création et modification
+    \item Association aux cours
+\end{itemize}
+
+\section{Gestion des Cours}
+\begin{itemize}
+    \item Ajout et modification
+    \item Affectation aux filières
+\end{itemize}
+
+% =====================
+\chapter{Logique Métier}
+% =====================
+Lorsqu’un élève est affecté à une filière, il est automatiquement inscrit à tous les cours associés. En cas de changement de filière, le système désinscrit l’élève des anciens cours et l’inscrit aux nouveaux.
+
+Le numéro d’inscription est généré automatiquement selon le format :
+\[
+CODE\_FILIERE - ANNÉE - ID\_ÉLÈVE
+\]
+
+% =====================
+\chapter{Technologies Utilisées}
+% =====================
+\begin{itemize}
+    \item Java
+    \item Spring Boot
+    \item Spring Data JPA
+    \item Thymeleaf
+    \item H2 / MySQL
+    \item Maven
+\end{itemize}
+
+% =====================
+\chapter{Démonstration de l’Application}
+% =====================
+Cette partie présente des captures d’écran illustrant les principales fonctionnalités.
+
+\section{Page d’Accueil}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{home.png}
+\end{center}
+
+\section{Liste des Élèves}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{eleves_list.png}
+\end{center}
+
+\section{Profil de l'Élève}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{eleve_profile.png}
+\end{center}
+
+\section{Ajout d’un Élève}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{eleve_add.png}
+\end{center}
+
+\section{Gestion des Filières}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{filieres_list.png}
+\end{center}
+
+\section{Ajouter une Filière}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{filiere_add.png}
+\end{center}
+
+
+\section{Gestion des Filières}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{filiere_add.png}
+\end{center}
+
+\section{Gestion des Cours}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{cours_list.png}
+\end{center}
+
+\section{Ajouter un Cours}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{cours_add.png}
+\end{center}
+
+\section{update des Cours}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{cours_update.png}
+\end{center}
+% =====================
+\chapter{Conclusion}
+% =====================
+Le projet GestInfO a permis de développer une application web complète dédiée à la gestion scolaire. Grâce à l’utilisation de Spring Boot et de l’architecture MVC, l’application est structurée, maintenable et évolutive.
+
+Les objectifs du projet ont été atteints, notamment l’automatisation des inscriptions, la gestion cohérente des données et la simplification des tâches administratives.
+
+\begin{center}
+\textbf{Fin du rapport}
+\end{center}
+
+\end{document}
